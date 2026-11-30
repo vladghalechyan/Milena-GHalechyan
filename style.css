@@ -1,0 +1,162 @@
+
+/* OPENING SCREEN */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        135deg, #f8dce8, #fff0f6, #e9d6f5
+    );
+    transition: opacity 1s, visibility 1s;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    perspective: 1000px;
+    margin-bottom: 35px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e8b9ce;
+    border-radius: 8px;
+}
+
+.letter {
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    width: 250px;
+    height: 165px;
+    background: #fffafd;
+    text-align: center;
+    padding: 20px;
+    color: #bd7799;
+    border: 2px solid #d6ad70;
+    transition: transform 1.2s ease;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    margin: 5px;
+}
+
+.letter-heart {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #d98cac;
+    clip-path: polygon(0 100%, 0 0, 50% 65%, 100% 0, 100% 100%);
+    border-radius: 0 0 8px 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    background: #edb8ce;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 4;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #bd7799;
+    color: white;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.open-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #a45f80;
+    margin-bottom: 20px;
+}
+
+.open-button {
+    padding: 15px 28px;
+    border: 1px solid #d6ad70;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #c77f9f, #e8b9ce);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #bd779966;
+    transition: 0.3s;
+}
+
+.open-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px #bd779999;
+}
+
+/* OPEN ANIMATION */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-110px);
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+    transition: 0.3s;
+}
+
+/* MAIN INVITATION */
+
+.main-invitation {
+    display: none;
+    animation: invitationAppear 1.5s ease forwards;
+}
+
+.main-invitation.show {
+    display: block;
+}
+
+@keyframes invitationAppear {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.opening-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}

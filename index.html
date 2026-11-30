@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milena Birthday Invitation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins:wght@300;400&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#f8dce8,#fff0f6,#e9d6f5);
+    font-family: Poppins, sans-serif;
+    overflow: hidden;
+}
+
+/* OPENING */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#f8dce8,#fff0f6,#e9d6f5);
+    transition: opacity 1s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    margin-bottom: 40px;
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #d98cac;
+    border-radius: 8px;
+}
+
+.letter {
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    width: 250px;
+    height: 155px;
+    background: #fffafd;
+    border: 2px solid #d6ad70;
+    text-align: center;
+    padding: 20px;
+    color: #bd7799;
+    transition: transform 1s ease;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes';
+    font-size: 38px;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #edb8ce;
+    clip-path: polygon(0 0,100% 0,50% 65%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 3;
+}
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: #d98cac;
+    clip-path: polygon(0 100%,0 0,50% 65%,100% 0,100% 100%);
+    z-index: 2;
+}
+
+.seal {
+    position: absolute;
+    z-index: 4;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #bd7799;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-110px);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.open-text {
+    color: #a45f80;
+    font-family: 'Great Vibes';
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    border: 1px solid #d6ad70;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#c77f9f,#e8b9ce);
+    color: white;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-family: Poppins;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#opening.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* INVITATION */
+
+#invitation {
+    display: none;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    padding: 40px 22px;
+    background: #fffafd;
+    border: 3px double #d6ad70;
+    outline: 2px solid #fffafd;
+    outline-offset: -10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 15px 40px #9d668455;
+}
+
+#invitation.show {
+    display: block;
+    animation: appear 1.5s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.small {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a46c88;
+}
+
+h1 {
+    font-family: 'Great Vibes';
+    font-size: 55px;
+    font-weight: normal;
+    color: #bd7799;
+    margin: 15px 0;
+}
+
+h2 {
+    font-family: 'Playfair Display';
+    color: #87536f;
+    letter-spacing: 3px;
+    font-size: 20px;
+}
+
+.name {
+    font-family: 'Great Vibes';
+    font-size: 40px;
+    color: #bd7799;
+    margin: 20px 0;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-7px); }
+}
+
+.line {
+    width: 120px;
+    height: 2px;
+    margin: 20px auto;
+    background: #d6ad70;
+}
+
+.message {
+    color: #856276;
+    line-height: 2;
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.details {
+    padding: 15px;
+    border-radius: 12px;
+    background: #fff0f6;
+    color: #87536f;
+    line-height: 2.2;
+    font-size: 13px;
+}
+
+.hearts {
+    font-size: 22px;
+    margin: 15px;
+}
+
+.footer {
+    font-family: 'Great Vibes';
+    font-size: 30px;
+    color: #bd7799;
+}
+
+@media(max-width:400px) {
+    #invitation {
+        padding: 35px 18px;
+    }
+    .name {
+        font-size: 34px;
+    }
+    h1 {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+
+    <div class="envelope" id="envelope">
+        <div class="back"></div>
+
+        <div class="letter">
+            <h2>For You ♡</h2>
+            <p>A special invitation</p>
+            <p style="margin-top:15px">🎀 💗 🎀</p>
+        </div>
+
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+    </div>
+
+    <p class="open-text">A little surprise for you...</p>
+
+    <button id="openButton" onclick="openInvitation()">
+        OPEN YOUR INVITATION ✨
+    </button>
+
+</div>
+
+<div id="invitation">
+
+    <div class="small">A SPECIAL INVITATION</div>
+
+    <div class="hearts">♡ ♡ ♡</div>
+
+    <h2>A Special Invitation</h2>
+
+    <div class="line"></div>
+
+    <p class="message">
+        You’re invited to my<br>
+    </p>
+
+    <div class="name">♡</div>
+
+    <h1> 20th Birthday</h1>
+
+    <div class="line"></div>
+
+    <div class="details">
+         Date: [07 december]<br>
+         Time: [18:00]<br>
+         Place: [Noma Rooftop Restaurant]
+    </div>
+
+    <div class="hearts">♡ ♡ ♡</div>
+
+    <p class="message">
+        Your presence will make<br>
+        my day even more magical!
+    </p>
+
+    <div class="footer">With Love ♡</div>
+
+</div>
+
+<script>
+function openInvitation() {
+
+    const envelope = document.getElementById("envelope");
+    const opening = document.getElementById("opening");
+    const invitation = document.getElementById("invitation");
+    const button = document.getElementById("openButton");
+
+    button.disabled = true;
+    envelope.classList.add("open");
+
+    setTimeout(function() {
+        opening.classList.add("hide");
+        invitation.classList.add("show");
+    }, 1400);
+
+}
+</script>
+
+</body>
+</html>
